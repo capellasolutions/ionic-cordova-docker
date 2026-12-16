@@ -6,6 +6,11 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Read-only token for every job: they only check out, build and test; none pushes, comments or publishes.
+# The repo default is read/write, so grant more per job only if a job ever needs it.
+permissions:
+  contents: read
+
 jobs:
   # The root Dockerfile / app-builder.Dockerfile are the source of truth; example-app
   # carries identical copies so the demo can be cloned and built standalone. Fail fast
